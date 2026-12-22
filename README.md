@@ -1,365 +1,114 @@
-# AlgoChain - Blockchain Simulation with GUI
+# AlgoChain
 
-A comprehensive blockchain simulation project implementing core data structures and algorithms, featuring both console and modern GUI interfaces with professional logging system.
+Explore a blockchain one transfer at a time. AlgoChain is a C++17 teaching simulator with a console and an SFML desktop interface. Queue a payment, mine a block, inspect the balances and undo the block to see which changes survive.
 
-## 🎯 Features
+**Project team** · Muhammad Hammad Ateeq and Muhammad Shayan Chaudhary · 2026
 
-### Core Blockchain Features
-- **Block Structure**: Linked list implementation using vectors
-- **Transaction Management**: Hash map for balance tracking
-- **Mining**: Proof of Work algorithm with adjustable difficulty
-- **Validation**: Complete blockchain integrity verification
-- **Merkle Tree**: Efficient transaction verification
-- **Undo Functionality**: Stack-based block reversal
-- **Transaction Pool**: Queue management for pending transactions
-- **Enhanced Logging**: Professional logging system with timestamps and colors
+[Build](#build-and-run) · [Demo](#try-a-transfer) · [Contributions](#team-contributions) · [Jira map](#module-map) · [Documentation](#documentation)
 
-### User Interfaces
-- **Console Interface**: Enhanced CLI with colored output and professional logging
-- **GUI Interface**: Modern SFML-based graphical interface with animations
+## Build and run
 
-## 📚 Documentation
+### Console with GCC
 
-All detailed documentation has been organized in the `docs/` folder:
-- **[Build Instructions](docs/BUILD.md)** - How to compile and build the project
-- **[User Guide](docs/USER_GUIDE.md)** - Complete usage instructions for both interfaces
-- **[Logging System](docs/LOGGING_README.md)** - Enhanced logging features and usage
-- **[Project Overview](docs/PROJECT_OVERVIEW.md)** - Detailed project structure and features
-- **[Settings Implementation](docs/SETTINGS_IMPLEMENTATION.md)** - Configuration and settings
+From the repository root, use a C++17 compiler. The standalone console build needs no SFML installation.
 
-## 🚀 Quick Start
-
-### Build Applications
-```bash
-# GUI Application
-g++ -I"SFML/include" -L"SFML/lib" main_gui.cpp gui.cpp blockchain.cpp block.cpp transaction.cpp merkle_tree.cpp logger.cpp -lsfml-graphics -lsfml-window -lsfml-system -o algochain_gui.exe
-
-# CLI Application  
-g++ cli/main.cpp blockchain.cpp block.cpp transaction.cpp merkle_tree.cpp logger.cpp -o cli/algochain_console.exe
+```sh
+g++ -std=c++17 cli/main.cpp blockchain.cpp block.cpp transaction.cpp merkle_tree.cpp logger.cpp -o algochain_console
+./algochain_console
 ```
 
-### Run Applications
-```bash
-# Launch GUI
-./algochain_gui.exe
+On Windows, run `.\algochain_console.exe` in PowerShell. If the program cannot find the MinGW runtime, add your compiler's bin directory to PATH or build with `-static` on MinGW.
 
-# Launch CLI
-./cli/algochain_console.exe
-```
+### Windows desktop and console
 
-## 🧠 Data Structures & Algorithms
+The [Windows preset](CMakePresets.json) expects WinLibs GCC and Ninja under `C:/winlibs/mingw64/bin`. Use CMake 3.21 or newer for preset schema 3 and the bundled SFML 2.6 libraries. See the [build guide](docs/BUILD.md) for VS Code setup.
 
-### Data Structures Used
-1. **Vector (Dynamic Array)**: For storing the blockchain
-2. **Unordered Map (Hash Table)**: For tracking address balances
-3. **Stack**: For undo functionality
-4. **Queue**: For transaction pool management
-5. **Binary Tree**: Merkle tree implementation
-
-### Algorithms Implemented
-1. **Hashing**: SHA-256 for block and transaction hashes
-2. **Proof of Work**: Mining algorithm with nonce finding
-3. **Tree Traversal**: Merkle tree construction and verification
-4. **Search**: Balance lookup in hash map
-5. **Validation**: Recursive chain validation
-
-## � Quick Start
-
-### Console Version (Immediate Use)
-```bash
-# Compile
-g++ -std=c++17 -Wall -Wextra -o cli\algochain_console.exe blockchain.cpp block.cpp transaction.cpp merkle_tree.cpp cli\main.cpp
-
-# Run
-.\cli\algochain_console.exe
-```
-
-### GUI Version (Requires SFML)
-```bash
-# Install SFML first (see SFML Setup below)
-# Compile
-g++ -std=c++17 -Wall -Wextra -I./SFML/include -L./SFML/lib -o algochain_gui.exe blockchain.cpp block.cpp transaction.cpp merkle_tree.cpp gui.cpp main_gui.cpp -lsfml-graphics -lsfml-window -lsfml-system
-
-# Run
+```powershell
+cmake --preset windows
+cmake --build --preset windows
+Set-Location build
 .\algochain_gui.exe
 ```
 
-## 🖥️ SFML Setup (For GUI)
+Run `.\algochain_console.exe` from the same build directory for the console. Each process starts a separate in-memory ledger. The GUI adds two demo transfers at startup and offers mining settings. Use the console for undo.
 
-### Download SFML
-1. Go to [SFML Downloads](https://www.sfml-dev.org/download.php)
-2. Download "GCC 7.3.0 MinGW (SEH) - 64-bit"
-3. Extract to `./SFML/` directory
+## Try a transfer
 
-### Required Structure
-```
-DSA/
-├── SFML/
-│   ├── bin/           # DLL files
-│   ├── include/       # Header files
-│   │   └── SFML/
-│   └── lib/           # Library files
-├── gui.h/cpp          # GUI implementation
-└── ... (other files)
-```
+Start a fresh console session. Choose **1** and enter `Zain`, `Ali` and `50` at the prompts. Choose **5** to inspect the pool and **6** to look up a balance. Names are case-sensitive.
 
-### Copy Runtime DLLs
-Copy these files from `SFML/bin/` to your project directory:
-- `sfml-graphics-2.dll`
-- `sfml-window-2.dll`
-- `sfml-system-2.dll`
+| Action | Blocks | Pending | Zain | Ali | MINER | SYSTEM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start | 1 | 0 | 1,000 | 1,000 | 0 | 1,000,000 |
+| Queue 50 | 1 | 1 | 1,000 | 1,000 | 0 | 1,000,000 |
+| **2** Mine | 2 | 0 | 950 | 1,050 | 10 | 999,990 |
+| **7** Undo | 1 | 1 | 1,000 | 1,000 | 0 | 1,000,000 |
 
-## 📱 Usage
+After mining, choose **3** to inspect the transfer and the separate reward, **4** to check the chain and **8** for statistics. Undo reverses both balance changes and returns the ordinary transfer to the pool. Genesis cannot be removed. Choose **9** to exit and discard the session.
 
-### Console Interface
-Interactive menu with options:
-1. **Add Transaction**: Create transactions between addresses
-2. **Mine Block**: Process pending transactions into new block
-3. **Display Blockchain**: View the entire blockchain
-4. **Validate Blockchain**: Check blockchain integrity
-5. **Display Transaction Pool**: View pending transactions
-6. **Display Balance**: Check balance for an address
-7. **Undo Last Block**: Remove the most recent block
-8. **Display Statistics**: View blockchain statistics
+## How the ledger works
 
-### GUI Interface
-- **Modern Design**: Professional interface with animations
-- **Interactive Controls**: Mouse and keyboard input
-- **Visual Blockchain Explorer**: Scrollable block visualization
-- **Real-time Feedback**: Status messages and mining animations
-- **Transaction Management**: Easy form-based transaction creation
+- **Storage.** Separate vectors hold blocks and pending transfers. An unordered map tracks balances. Undo reads the last active block and removes it with `pop_back()`. The stack records earlier block copies and does not drive undo.
+- **Merkle root.** The tree combines adjacent transaction hashes in order and reuses the final node when a level has an odd count. The block includes the resulting root and its predecessor's hash.
+- **Mining.** The engine varies a nonce to seek a leading-zero prefix. Defaults are difficulty 1 and a 10-coin reward. A candidate can still be appended after the roughly ten-second timeout.
+- **Validation.** Starting after genesis, the engine checks block hashes, rebuilt roots and predecessor links. A valid structure does not guarantee that the mining target was met.
 
-## 📁 Project Structure
+This is a local simulation. It uses `std::hash`, has no distributed consensus or signed payments, and does not reserve funds for pending transfers. Merkle inclusion-proof verification is a stub. Use simulated funds only.
 
-```
-DSA/
-├── Core Blockchain Files
-│   ├── blockchain.h/cpp      # Main blockchain implementation
-│   ├── block.h/cpp          # Block structure and mining
-│   ├── transaction.h/cpp    # Transaction handling
-│   └── merkle_tree.h/cpp    # Merkle tree implementation
-├── Interface Files
-│   ├── cli/
-│   │   ├── main.cpp         # Console application
-│   │   └── algochain_console.exe # Console executable
-│   ├── gui.h/cpp            # GUI implementation
-│   └── main_gui.cpp         # GUI application entry
-├── Runtime Files
-│   ├── algochain_gui.exe     # GUI executable
-│   └── *.dll                 # SFML runtime libraries
-└── Documentation
-    └── README.md             # This file
-```
+## Team contributions
 
-## 🎮 GUI Controls
+The breakdown reflects Jira assignments and ticket status on 22 December 2026. Epic leads coordinate a wider area that can include stories assigned to either teammate. Git commits and reviews record individual changes.
 
-- **Mouse**: Click buttons and input fields
-- **Keyboard**: Type in active input fields
-- **Enter**: Submit forms
-- **Escape**: Return to main menu
-- **Mouse Wheel**: Scroll in blockchain explorer
-- **Backspace**: Delete characters in input fields
-- **Exit Button**: Close the application from main menu
+### Muhammad Hammad Ateeq
 
-## 📊 Educational Value
+- **Completed stories:** block and genesis models, chain linkage, block hashing, transaction creation, pending-pool validation, mining and the console interface.
+- **Epic assignments:** [BS-1](https://student-team-kf5ulsrq.atlassian.net/browse/BS-1) Core Blockchain Development (Done) · [BS-3](https://student-team-kf5ulsrq.atlassian.net/browse/BS-3) Mining and Chain Integrity (Done) · [BS-5](https://student-team-kf5ulsrq.atlassian.net/browse/BS-5) User Interfaces: CLI and SFML GUI (In Progress).
+- **In progress:** build, settings and usage documentation. The setup and user-guide subtasks remain To Do.
 
-This project demonstrates:
-- **Time Complexity**: O(1) hash lookups, O(n) chain validation
-- **Space Complexity**: O(n) for blockchain storage
-- **Algorithm Design**: Proof of work, hash functions
-- **Data Structure Selection**: Appropriate structure for each use case
-- **GUI Programming**: Modern interface development with SFML
-- **Software Architecture**: Clean separation of concerns
+### Muhammad Shayan Chaudhary
 
-## 🔧 Troubleshooting
+- **Completed stories:** ledger display and statistics, balance tracking, mining settings, integrity checks, undo, Merkle construction, data structures and the SFML interface.
+- **Epic assignments:** [BS-2](https://student-team-kf5ulsrq.atlassian.net/browse/BS-2) Transaction Management (Done) · [BS-4](https://student-team-kf5ulsrq.atlassian.net/browse/BS-4) Merkle Tree and DSA (Done) · [BS-6](https://student-team-kf5ulsrq.atlassian.net/browse/BS-6) Logging, Workflow Review and Documentation (To Do).
+- **In progress:** component logging. Timestamp formatting and output-destination subtasks remain To Do in Jira even though logger code is present.
 
-### SFML Issues
-- **Headers not found**: Ensure SFML is in `./SFML/include/SFML/`
-- **Linking errors**: Check library files are in `./SFML/lib/`
-- **DLL errors**: Copy required DLLs to project directory
-- **Font warnings**: Non-critical, GUI works with default font
+## Module map
 
-### Alternative
-If SFML setup is challenging, the console version provides identical functionality without any dependencies.
+Each row links a story to its primary files and subtasks. Jira links require project access.
 
-## 🚀 Future Enhancements
+| Story | Responsibility | Assignee | Main files | Subtasks | Story status |
+| --- | --- | --- | --- | --- | --- |
+| [BS-7](https://student-team-kf5ulsrq.atlassian.net/browse/BS-7) | Create the Block model and genesis block | Hammad | [block.cpp](block.cpp) | [BS-23](https://student-team-kf5ulsrq.atlassian.net/browse/BS-23), [BS-24](https://student-team-kf5ulsrq.atlassian.net/browse/BS-24) | Done |
+| [BS-8](https://student-team-kf5ulsrq.atlassian.net/browse/BS-8) | Store and link blocks in the blockchain | Hammad | [blockchain.cpp](blockchain.cpp) | [BS-25](https://student-team-kf5ulsrq.atlassian.net/browse/BS-25), [BS-26](https://student-team-kf5ulsrq.atlassian.net/browse/BS-26) | Done |
+| [BS-9](https://student-team-kf5ulsrq.atlassian.net/browse/BS-9) | Calculate block hashes | Hammad | [block.cpp](block.cpp) | [BS-27](https://student-team-kf5ulsrq.atlassian.net/browse/BS-27), [BS-28](https://student-team-kf5ulsrq.atlassian.net/browse/BS-28) | Done |
+| [BS-10](https://student-team-kf5ulsrq.atlassian.net/browse/BS-10) | Initialize and display the blockchain | Shayan | [blockchain.cpp](blockchain.cpp) | [BS-29](https://student-team-kf5ulsrq.atlassian.net/browse/BS-29), [BS-30](https://student-team-kf5ulsrq.atlassian.net/browse/BS-30) | Done |
+| [BS-11](https://student-team-kf5ulsrq.atlassian.net/browse/BS-11) | Create transactions between addresses | Hammad | [transaction.cpp](transaction.cpp) | [BS-31](https://student-team-kf5ulsrq.atlassian.net/browse/BS-31), [BS-32](https://student-team-kf5ulsrq.atlassian.net/browse/BS-32) | Done |
+| [BS-12](https://student-team-kf5ulsrq.atlassian.net/browse/BS-12) | Validate and queue pending transactions | Hammad | [blockchain.cpp](blockchain.cpp) | [BS-33](https://student-team-kf5ulsrq.atlassian.net/browse/BS-33), [BS-34](https://student-team-kf5ulsrq.atlassian.net/browse/BS-34) | Done |
+| [BS-13](https://student-team-kf5ulsrq.atlassian.net/browse/BS-13) | Track account balances | Shayan | [blockchain.cpp](blockchain.cpp) | [BS-35](https://student-team-kf5ulsrq.atlassian.net/browse/BS-35), [BS-36](https://student-team-kf5ulsrq.atlassian.net/browse/BS-36) | Done |
+| [BS-14](https://student-team-kf5ulsrq.atlassian.net/browse/BS-14) | Mine blocks using Proof of Work | Hammad | [block.cpp](block.cpp), [blockchain.cpp](blockchain.cpp) | [BS-37](https://student-team-kf5ulsrq.atlassian.net/browse/BS-37), [BS-38](https://student-team-kf5ulsrq.atlassian.net/browse/BS-38) | Done |
+| [BS-15](https://student-team-kf5ulsrq.atlassian.net/browse/BS-15) | Configure mining difficulty and reward | Shayan | [blockchain.cpp](blockchain.cpp), [gui.cpp](gui.cpp) | [BS-39](https://student-team-kf5ulsrq.atlassian.net/browse/BS-39), [BS-40](https://student-team-kf5ulsrq.atlassian.net/browse/BS-40) | Done |
+| [BS-16](https://student-team-kf5ulsrq.atlassian.net/browse/BS-16) | Validate chain integrity and undo the latest block | Shayan | [blockchain.cpp](blockchain.cpp), [block.cpp](block.cpp) | [BS-41](https://student-team-kf5ulsrq.atlassian.net/browse/BS-41), [BS-42](https://student-team-kf5ulsrq.atlassian.net/browse/BS-42) | Done |
+| [BS-17](https://student-team-kf5ulsrq.atlassian.net/browse/BS-17) | Construct a Merkle tree from transactions | Shayan | [merkle_tree.cpp](merkle_tree.cpp) | [BS-43](https://student-team-kf5ulsrq.atlassian.net/browse/BS-43), [BS-44](https://student-team-kf5ulsrq.atlassian.net/browse/BS-44) | Done |
+| [BS-18](https://student-team-kf5ulsrq.atlassian.net/browse/BS-18) | Apply data structures to blockchain operations | Shayan | [blockchain.h](blockchain.h), [merkle_tree.h](merkle_tree.h) | [BS-45](https://student-team-kf5ulsrq.atlassian.net/browse/BS-45), [BS-46](https://student-team-kf5ulsrq.atlassian.net/browse/BS-46) | Done |
+| [BS-19](https://student-team-kf5ulsrq.atlassian.net/browse/BS-19) | Provide an interactive console interface | Hammad | [cli/main.cpp](cli/main.cpp) | [BS-47](https://student-team-kf5ulsrq.atlassian.net/browse/BS-47), [BS-48](https://student-team-kf5ulsrq.atlassian.net/browse/BS-48) | Done |
+| [BS-20](https://student-team-kf5ulsrq.atlassian.net/browse/BS-20) | Build the SFML graphical interface | Shayan | [main_gui.cpp](main_gui.cpp), [gui.cpp](gui.cpp) | [BS-49](https://student-team-kf5ulsrq.atlassian.net/browse/BS-49), [BS-50](https://student-team-kf5ulsrq.atlassian.net/browse/BS-50) | Done |
+| [BS-21](https://student-team-kf5ulsrq.atlassian.net/browse/BS-21) | Add component-based application logging | Shayan | [logger.cpp](logger.cpp), [logger.h](logger.h) | [BS-51](https://student-team-kf5ulsrq.atlassian.net/browse/BS-51), [BS-52](https://student-team-kf5ulsrq.atlassian.net/browse/BS-52) | In Progress |
+| [BS-22](https://student-team-kf5ulsrq.atlassian.net/browse/BS-22) | Document build, settings, and application usage | Hammad | [README.md](README.md), [docs/](docs/) | [BS-53](https://student-team-kf5ulsrq.atlassian.net/browse/BS-53), [BS-54](https://student-team-kf5ulsrq.atlassian.net/browse/BS-54) | In Progress |
 
-- Network simulation with multiple nodes
-- Smart contract functionality
-- Database persistence
-- Advanced cryptographic features
-- Web-based interface
-- Mobile application
+## Development workflow
 
-## 📄 License
+| Contributor | Branch | Next review |
+| --- | --- | --- |
+| Hammad | `feature/hammad-documentation` | Reproduce the build and verify the user guide against a clean session. |
+| Shayan | `feature/shayan-logging` | Check timestamp precision, INFO filtering and console versus file output. |
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+1. Start from the latest `main` and work on your assigned branch.
+2. Commit your own changes with the Jira key and a description of what changed. Examples include `BS-53: Document the Windows build preset` and `BS-52: Test file logging with console output disabled`.
+3. Open a pull request targeting `main`. Include the Jira link, steps to reproduce and observed results.
+4. Ask the other teammate to review and run the checks before merging. Update Jira when the acceptance criteria are met.
 
-## 🎓 Learning Outcomes
+## Documentation
 
-By working with this project, you'll understand:
-- Blockchain technology fundamentals
-- Practical application of data structures and algorithms
-- Modern C++ programming practices
-- GUI development with SFML
-- Software engineering principles
-- Cryptographic concepts and implementation
+[Build instructions](docs/BUILD.md) · [User guide](docs/USER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.md) · [Mining settings](docs/SETTINGS_IMPLEMENTATION.md) · [Logging](docs/LOGGING_README.md)
 
----
+## License
 
-**AlgoChain** - Experience blockchain technology through both command-line and modern graphical interfaces!
-
-## 📁 Project Structure
-
-```
-DSA/
-├── main.cpp           # Main application with user interface
-├── blockchain.h       # Blockchain class declaration
-├── blockchain.cpp     # Blockchain implementation
-├── block.h           # Block class declaration
-├── block.cpp         # Block implementation
-├── transaction.h     # Transaction class declaration
-├── transaction.cpp   # Transaction implementation
-├── merkle_tree.h     # Merkle Tree class declaration
-├── merkle_tree.cpp   # Merkle Tree implementation
-├── Makefile          # Build configuration
-└── README.md         # This file
-```
-
-## 🚀 Features
-
-### Core Blockchain Features
-- **Genesis Block Creation**: Automatic initialization
-- **Transaction Processing**: Add and validate transactions
-- **Block Mining**: Proof-of-work simulation with adjustable difficulty
-- **Chain Validation**: Verify blockchain integrity
-- **Balance Management**: Track account balances
-
-### Advanced Features
-- **Merkle Tree Integration**: Efficient transaction verification
-- **Undo Functionality**: Revert last mined block using stack
-- **Mining Rewards**: Incentive system for miners
-- **Transaction Pool**: Pending transaction management
-- **Real-time Statistics**: Comprehensive blockchain metrics
-
-## 🛠️ Compilation and Usage
-
-### Compilation
-```bash
-# Using provided Makefile
-make
-
-# Or compile manually
-g++ -std=c++17 -Wall -Wextra -O2 *.cpp -o algochain
-```
-
-### Running the Application
-```bash
-./algochain
-```
-
-## 📖 Usage Guide
-
-### Menu Options
-1. **Add Transaction**: Create new transactions between addresses
-2. **Mine Block**: Process pending transactions and add new block
-3. **Display Blockchain**: View complete blockchain structure
-4. **Validate Blockchain**: Check blockchain integrity
-5. **Display Transaction Pool**: Show pending transactions
-6. **Display Balance**: Check account balance for any address
-7. **Undo Last Block**: Revert the most recent block
-8. **Display Statistics**: View comprehensive blockchain metrics
-9. **Exit**: Close the application
-
-### Example Usage Flow
-1. Start the application
-2. Add some transactions using option 1
-3. Mine a block using option 2
-4. View the blockchain using option 3
-5. Check balances using option 6
-
-## 🧮 Algorithm Complexity
-
-### Time Complexities
-- **Add Transaction**: O(1)
-- **Mine Block**: O(n * d) where n = transactions, d = difficulty
-- **Validate Chain**: O(n * m) where n = blocks, m = transactions per block
-- **Get Balance**: O(1) average case
-- **Undo Block**: O(n) where n = transactions in block
-
-### Space Complexities
-- **Blockchain Storage**: O(n * m) where n = blocks, m = transactions
-- **Balance Map**: O(u) where u = unique addresses
-- **Undo Stack**: O(k) where k = number of undoable blocks
-- **Merkle Tree**: O(n) where n = number of transactions
-
-## 🔐 Security Features
-
-### Hash-based Security
-- Each block contains a hash of all its contents
-- Tampering with any data changes the hash
-- Chain validation detects inconsistencies
-
-### Merkle Tree Verification
-- Efficient verification of transaction inclusion
-- Tamper-evident data structure
-- Reduces verification complexity
-
-### Balance Validation
-- Prevents double-spending
-- Validates sufficient funds before transactions
-- Maintains accurate account states
-
-## 📚 Learning Objectives
-
-This project demonstrates:
-
-1. **Linked List Operations**: Chain traversal and validation
-2. **Hash Table Usage**: Efficient key-value storage and retrieval
-3. **Tree Algorithms**: Binary tree construction and traversal
-4. **Stack Operations**: LIFO operations for undo functionality
-5. **Cryptographic Concepts**: Hash functions and digital signatures
-6. **Object-Oriented Design**: Class hierarchies and encapsulation
-
-## 🔧 Customization
-
-### Adjustable Parameters
-- **Mining Difficulty**: Change the number of leading zeros required
-- **Mining Reward**: Modify the reward for successful mining
-- **Block Size**: Adjust maximum transactions per block
-
-### Extension Ideas
-- Implement actual SHA-256 hashing
-- Add digital signatures for transactions
-- Implement a consensus mechanism
-- Add network simulation
-- Implement smart contracts
-
-## 🐛 Troubleshooting
-
-### Common Issues
-- **Compilation Errors**: Ensure C++17 support
-- **Mining Too Slow**: Reduce difficulty level
-- **Memory Issues**: Monitor large blockchain growth
-
-### Performance Tips
-- Keep difficulty low for testing (2-3)
-- Limit transaction pool size for better performance
-- Use appropriate data types for large numbers
-
-## 📋 Requirements
-
-- C++17 compatible compiler (GCC 7+, Clang 5+, MSVC 2017+)
-- Standard C++ libraries
-- Windows/Linux/macOS compatible
-
-## 🤝 Contributing
-
-Feel free to contribute by:
-- Adding new features
-- Improving algorithm efficiency
-- Enhancing security measures
-- Adding documentation
-- Reporting bugs
-
----
+[MIT License](LICENSE) · Copyright © 2026 Muhammad Hammad Ateeq and Muhammad Shayan Chaudhary
