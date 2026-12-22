@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "AlgoChain GUI",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/algochain_gui.exe",
+            "cwd": "${workspaceFolder}/build",
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/winlibs/mingw64/bin/gdb.exe",
+            "preLaunchTask": "AlgoChain Build"
+        },
+        {
+            "name": "AlgoChain CONSOLE",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/algochain_console.exe",
+            "cwd": "${workspaceFolder}/build",
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/winlibs/mingw64/bin/gdb.exe",
+            "preLaunchTask": "AlgoChain Build"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "cmake.useCMakePresets": "always",
+    "cmake.cmakePath": "C:/winlibs/mingw64/bin/cmake.exe",
+    "C_Cpp.default.compilerPath": "C:/winlibs/mingw64/bin/g++.exe",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/SFML/include"
+    ],
+    "C_Cpp.default.defines": [
+        "SFML_STATIC"
+    ],
+    "files.exclude": {
+        ".deps": true
+    }
+}

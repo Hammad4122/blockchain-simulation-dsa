@@ -1,0 +1,175 @@
+# AlgoChain - Blockchain Simulation .gitignore
+
+
+
+
+# Compiled executables (except our ready-to-run builds)
+*.exe
+!algochain_gui.exe
+!cli/algochain_console.exe
+*.out
+*.app
+algochain
+test_algochain
+
+# Object files
+*.o
+*.obj
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Static and dynamic libraries (except SFML runtime DLLs)
+*.so
+*.dylib
+*.dll
+!sfml-graphics-2.dll
+!sfml-window-2.dll
+!sfml-system-2.dll
+*.a
+*.lib
+
+# Temporary files
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# IDE and editor files
+.vscode/
+.vs/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Code::Blocks
+*.depend
+*.layout
+*.cbp
+
+# Dev-C++
+*.dev
+
+# CLion
+.idea/
+cmake-build-*/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Windows specific
+*.stackdump
+
+# Linux specific
+core
+
+# Build directories
+build/
+bin/
+obj/
+debug/
+release/
+
+# Log files
+*.log
+
+# Test output files
+test_output.txt
+blockchain_data.txt
+
+# Backup files
+*.bak
+*.backup
+
+# Documentation build outputs
+docs/_build/
+docs/html/
+docs/latex/
+
+# Package managers
+node_modules/
+.npm
+.yarn/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+!Makefile  # Keep our custom Makefile
+
+# Profiling data
+*.gcda
+*.gcno
+*.gcov
+
+# Coverage reports
+coverage/
+*.coverage
+
+# Memory leak detection
+valgrind-out.txt
+*.memcheck
+
+# Performance profiling
+*.prof
+gmon.out
+
+# Cryptocurrency data (if implementing real features)
+wallet.dat
+blockchain.dat
+*.wallet
+
+# Custom application data
+*.chain
+*.blockchain
+
+# SFML Library (third-party dependency - not tracked)
+SFML/
+
+# Keep only the runtime DLLs we need (explicitly allowed above)
+# The required SFML DLLs are in the root directory for runtime
+
+/.deps/
